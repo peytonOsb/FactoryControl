@@ -1,5 +1,5 @@
 -- load watchdog module
-local success, error_or_watchdogMOD = pcall(require, "Modules.Watchdog.object")
+local success, error_or_watchdogMOD = pcall(require, "Watchdog.object")
 
 if success then print("watchdog module found")
 else print("watchdog not found") end
@@ -7,13 +7,13 @@ else print("watchdog not found") end
 
 
 -- load supervisor routine
-local success, error_or_supervisorWORK = pcall(require, "Modules.Watchdog.Workers.Supervisor")
+local success, error_or_supervisorWORK = pcall(require, "Watchdog.Workers.Supervisor")
 
 if success then print("supervisor thread found")
 else print("supervisor thread not found") end
 
 -- load listener routine
-local success, error_or_listenerWORK = pcall(require, "Modules.Watchdog.Workers.Listener")
+local success, error_or_listenerWORK = pcall(require, "Watchdog.Workers.Listener")
 
 if success then print("Listener thread found")
 else print("Listener thread not found") end

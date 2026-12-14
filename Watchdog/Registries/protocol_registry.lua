@@ -1,9 +1,9 @@
 --file containing protocol handshake handlers and context builders
-local handlers = require("Modules.Watchdog.handlers.handshake") 
+local handlers = require("Watchdog.handlers.handshake") 
 
 -- dynamically load protocol schemas for the registry to distribute
 local function build_schema(protocol, version, msg_type)
-    local path = ("Modules.Watchdog.schemas.%s.%s.%s"):format(protocol, version, msg_type)
+    local path = ("Watchdog.schemas.%s.%s.%s"):format(protocol, version, msg_type)
     print("protocol: ".. tostring(protocol) .. "\nversion: " .. tostring(version) .. "\ntype: " .. tostring(msg_type))
     local success, schema_or_err = pcall(require, path)
     
@@ -25,7 +25,7 @@ end
 
 --dynamically load message constructors for the registry to distribute
 local function get_constructor(protocol, version, msg_type)
-    local path = ("Modules.Watchdog.constructors.%s.%s.%s"):format(protocol, version, msg_type)
+    local path = ("Watchdog.constructors.%s.%s.%s"):format(protocol, version, msg_type)
 
     local success, builder_or_err = pcall(require, path)
     

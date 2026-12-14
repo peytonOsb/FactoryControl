@@ -33,14 +33,14 @@ function validator:build_baseCtx()
 end
 
 function validator.validate(msg, base_ctx, sender)
-    local success, validator_or_err = pcall(require, "Modules.Watchdog.validator")
+    local success, validator_or_err = pcall(require, "Watchdog.validator")
     
     if not success then 
         print("could not load validator")
         return false, {reason = "LoadError", expected = "table", got = validator_or_err}
     end
 
-    local success, registry_or_err = pcall(require, "Modules.Watchdog.Registries.protocol_registry")
+    local success, registry_or_err = pcall(require, "Watchdog.Registries.protocol_registry")
 
     print("registry_type:" .. type(registry_or_err))
 

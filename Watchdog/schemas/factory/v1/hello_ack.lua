@@ -8,19 +8,19 @@ local hello_ack_SCHEMA = {
     identity = {
         required = true, 
         type = "table", 
-        schema = require("Modules.Watchdog.schemas.v1.identity")
+        schema = require("Watchdog.schemas.v1.identity")
     },
 
     workload = {
         required = true, 
         type = "table", 
-        schema = require("Modules.Watchdog.schemas.v1.workload")
+        schema = require("Watchdog.schemas.v1.workload")
     },
 
     health = {
         required = true, 
         type = "table", 
-        schema = require("Modules.Watchdog.schemas.v1.health")
+        schema = require("Watchdog.schemas.v1.health")
     }
 }
 
