@@ -10,13 +10,14 @@ function handlers.build_envelope_ctx(base_ctx, sender)
     }
 end
 
-function handlers.on_hello(watchdog, sender, msg)    
-    --else route the valid message to the desired recipient 
-    if msg.receiver == watchdog.computer_id then
-        if watchdog.nodes[sender] == nil then
-            watchdog.nodes[sender] = {}
-        end
+function handlers.on_hello(watchdog, sender, msg)  
+    -- find or instantiate sender in node history   
+    if watchdog.nodes[sender] == nil then
+        watchdog.nodes[sender] = {}
+    end
 
+    -- else route the valid message to the desired recipient 
+    if msg.receiver == watchdog.computer_id then
         local node = watchdog.nodes[sender] 
 
         watchdog:strike_reset(sender)

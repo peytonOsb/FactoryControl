@@ -20,7 +20,7 @@ end
 
 function supervisor:buildWorkers()
     print("current number of validators: ", #self.validators, "\nvalidators until limit: ", self.validator_limit - #self.validators)
-    local success, validator_or_err = pcall(require, "Watchdog.Workers.Validator")
+    local success, validator_or_err = pcall(require, "Workers.Validator")
 
     if success then 
         print("validator worker found")
@@ -33,10 +33,10 @@ function supervisor:buildWorkers()
             }
     end
 
-    local success, validator_or_err = pcall(require, "Watchdog.Workers.Validator")
+    local success, validator_or_err = pcall(require, "Workers.Validator")
 
     if not success then
-        return false, {reason = "retrievalError", expected = "Watchdog.Workers.Validator", got = validator_or_err}
+        return false, {reason = "retrievalError", expected = "Workers.Validator", got = validator_or_err}
     else
         print("found validator worker")
     end
